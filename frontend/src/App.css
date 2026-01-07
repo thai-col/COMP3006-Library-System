@@ -1,0 +1,107 @@
+/* Very basic styles */
+body {
+  font-family: Arial;
+  margin: 0;
+  padding: 0;
+  background: #f0f0f0;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  border: 1px solid #ccc;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  margin: 0 0 20px 0;
+}
+
+h2 {
+  margin: 0 0 15px 0;
+}
+
+h3 {
+  margin: 0 0 10px 0;
+}
+
+p {
+  margin: 0 0 10px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  background: #f0f0f0;
+  padding: 10px;
+  text-align: left;
+  border: 1px solid #ccc;
+}
+
+td {
+  padding: 10px;
+  border: 1px solid #ccc;
+}
+
+input {
+  padding: 8px;
+  border: 1px solid #ccc;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+button {
+  padding: 8px 15px;
+  border: 1px solid #333;
+  background: #333;
+  color: white;
+  cursor: pointer;
+  margin-right: 5px;
+}
+
+button:hover {
+  background: #555;
+}
+
+button.red {
+  background: #900;
+  border-color: #900;
+}
+
+button.red:hover {
+  background: #c00;
+}
+
+button.green {
+  background: #090;
+  border-color: #090;
+}
+
+button.green:hover {
+  background: #0c0;
+}
+
+.navbar {
+  background: #333;
+  color: white;
+  padding: 15px;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  margin-right: 20px;
+}
+
+.navbar a:hover {
+  text-decoration: underline;
+}

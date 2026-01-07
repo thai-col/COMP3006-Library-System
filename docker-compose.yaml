@@ -1,0 +1,43 @@
+services:
+  backend:
+    build:
+      context: ./backend      # <-- where Dockerfile and backend code are
+      dockerfile: Dockerfile  # optional if named Dockerfile
+    container_name: library_backend
+    restart: unless-stopped
+    ports:
+      - '5000:5000'
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/library_db
+      - JWT_SECRET=library_system_secret_2024
+    depends_on:
+      - mongo
+    volumes:
+      - ./backend:/usr/src/app
+      - /usr/src/app/node_modules
+
+  frontend:
+    build:
+      context: ./frontend     # <-- where frontend code lives
+      dockerfile: Dockerfile
+    container_name: library_frontend
+    restart: unless-stopped
+    ports:
+      - '3000:3000'
+    environment:
+      - REACT_APP_API_URL=http://localhost:5000/api
+    volumes:
+      - ./frontend:/usr/src/app
+      - /usr/src/app/node_modules
+
+  mongo:
+    image: mongo:7.0
+    container_name: library_mongo
+    restart: unless-stopped
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
